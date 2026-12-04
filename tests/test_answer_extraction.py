@@ -49,3 +49,50 @@ def test_description():
 
 def test_tidak_ditemukan():
     assert extract_answer("Ia seorang pahlawan.", "DATE") is None
+
+
+def test_location_pilih_di_dekat_kata_kunci_lahir():
+    """Regresi: 'Jenar, Purworejo' -> jawaban Purworejo, bukan Jenar."""
+    hasil = extract_answer(
+        "Ahmad Yani merupakan salah satu tokoh militer Indonesia yang lahir di Jenar, "
+        "Purworejo, Jawa Tengah pada tanggal 19 Juni 1922.",
+        "LOCATION",
+        "Di kota mana Ahmad Yani lahir?",
+    )
+    assert hasil == "Purworejo"
+
+
+def test_location_di_terdekat_kata_kunci():
+    hasil = extract_answer(
+        "Ia bersekolah di Magelang lalu lahir di Bandung pada 1900.",
+        "LOCATION",
+        "Di mana ia lahir?",
+    )
+    assert hasil == "Bandung"
+
+
+def test_person_suami_kartini():
+    """Regresi: kata awal kalimat 'Ayahnya' bukan nama; pakai penanda 'menikah dengan'."""
+    hasil = extract_answer(
+        "Ayahnya kemudian memutuskan Kartini menikah dengan Raden Adipati Joyodiningrat, Bupati Rembang.",
+        "PERSON",
+        "Siapa nama suami R.A. Kartini?",
+    )
+    assert hasil == "Raden Adipati Joyodiningrat"
+
+
+def test_person_abaikan_kata_awal_kalimat_bukan_nama():
+    assert extract_answer(
+        "Ayahnya merupakan Bupati Jepara.",
+        "PERSON",
+        "Siapa nama suami R.A. Kartini?",
+    ) != "Ayahnya"
+
+
+def test_person_pasangan_tanpa_penanda_kembalikan_none():
+    """Passage tanpa 'menikah dengan' tidak boleh menghasilkan jawaban untuk soal suami."""
+    assert extract_answer(
+        "Ayahnya merupakan Bupati Jepara.",
+        "PERSON",
+        "Siapa nama suami R.A. Kartini?",
+    ) is None
