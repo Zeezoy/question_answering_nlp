@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 
 from src.retrieval import Retriever, load_corpus, split_passages
-
+from src.preprocessing import preprocess
 FIXTURE_DIR = str(Path(__file__).parent / "fixtures" / "corpus")
 
 
@@ -56,3 +56,42 @@ def test_retrieve_julukan_hatta(retriever):
 def test_retrieve_tanpa_kata_cocok(retriever):
     hasil = retriever.retrieve("xyzabc qwerty")
     assert all(h["score"] == 0 for h in hasil)
+
+def test_nama_tidak_ditempel_jika_sudah_ada():
+    corpus = [{
+        "id": "tokoh_x",
+        "nama": "Sutan Sjahrir",
+        "teks_biografi": "Sutan Sjahrir lahir di Padang Panjang.",
+    }]
+    r = Retriever(corpus)
+
+    token_passage = preprocess("Sutan Sjahrir lahir di Padang Panjang.")
+
+    assert r.tokens[0] == token_passage
+    assert r.tokens[0].count("sjahrir") == 1
+
+
+def test_nama_ditempel_jika_belum_ada():
+    corpus = [{
+        "id": "tokoh_x",
+        "nama": "Sutan Sjahrir",
+        "teks_biografi": "Ia lahir di Padang Panjang.",
+    }]
+    r = Retriever(corpus)
+
+    token_nama = preprocess("Sutan Sjahrir")
+    token_passage = preprocess("Ia lahir di Padang Panjang.")
+
+    assert r.tokens[0] == token_passage + token_nama
+
+def test_nama_sebagian_hanya_melengkapi_token_yang_hilang():
+    corpus = [{
+        "id": "tokoh_x",
+        "nama": "Sutan Sjahrir",
+        "teks_biografi": "Sjahrir lahir di Padang Panjang.",
+    }]
+
+    r = Retriever(corpus)
+
+    assert r.tokens[0].count("sutan") == 1
+    assert r.tokens[0].count("sjahrir") == 1

@@ -43,10 +43,18 @@ class Retriever:
                     "passage": sentences
                 })
 
-        self.tokens = [
-            preprocess(item["nama"] + " " + item["passage"])
-            for item in self.passages
-        ]
+        self.tokens = []
+
+        for item in self.passages:
+            token_nama = preprocess(item["nama"])
+            token_passage = preprocess(item["passage"])
+
+            token_tambahan = [
+                token for token in token_nama
+                if token not in token_passage
+            ]
+
+            self.tokens.append(token_passage + token_tambahan)
 
         self.vocabulary = set()
 
