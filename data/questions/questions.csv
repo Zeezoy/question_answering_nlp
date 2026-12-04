@@ -13,7 +13,7 @@ no,pertanyaan,tipe_pertanyaan,ground_truth,tipe_jawaban,id_tokoh
 12,Di kota mana Ki Hajar Dewantara dilahirkan?,WHERE,Yogyakarta,LOCATION,tokoh_04
 13,Siapa nama asli Ki Hajar Dewantara?,WHO,R.M. Suwardi Suryaningrat,PERSON,tokoh_04
 14,Apa nama perguruan yang didirikan Ki Hajar Dewantara?,WHAT,Taman Siswa,DESCRIPTION,tokoh_04
-15,Kapan Ki Hajar Dewantara mendirikan perguruan Taman Siswa?,WHEN,3 Juli 1929,DATE,tokoh_04
+15,Kapan Ki Hajar Dewantara mendirikan perguruan Taman Siswa?,WHEN,3 Juli 1922,DATE,tokoh_04
 16,Kapan Ki Hajar Dewantara wafat?,WHEN,26 April 1959,DATE,tokoh_04
 17,Kapan R.A. Kartini lahir?,WHEN,21 April 1879,DATE,tokoh_05
 18,Di kota mana R.A. Kartini dilahirkan?,WHERE,Jepara,LOCATION,tokoh_05
