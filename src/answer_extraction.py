@@ -101,6 +101,12 @@ POLA_NAMA = r"[A-Z]\w*(?:\s+[A-Z]\w*)*"
 
 PENANDA_PERSON = r"(?:menikah\s+dengan|menikahi|dinikahkan\s+dengan|bersuamikan|beristrikan)"
 
+PENANDA_AYAH = r"(?:putra|putri|anak)\s+(?:dari\s+)?(?:pasangan\s+)?(" + POLA_NAMA + ")"
+
+PENANDA_IBU = (
+    r"pasangan\s+" + POLA_NAMA + r"(?:\s+bin\s+" + POLA_NAMA + r")?\s+dan\s+(" + POLA_NAMA + ")"
+)
+
 KATA_AWAL_BUKAN_NAMA = {
     "dalam", "pada", "setelah", "selain", "karena", "atau", "kemudian",
     "sebagai", "ketika", "saat", "sejak", "meskipun", "namun", "sekolah",
@@ -116,6 +122,21 @@ def _awal_kalimat(passage: str, posisi: int) -> bool:
 def _ekstrak_person(passage: str, pertanyaan: str, nama: str = ""):
     kata_ganti = {"Ia", "Dia", "Beliau"}
     pertanyaan_kecil = pertanyaan.lower()
+
+    # Pertanyaan tentang orang tua: pakai penanda "putra dari" / "anak dari pasangan".
+    # Gelar (mis. "Sultan") yang juga ada di pertanyaan tetap boleh, selama
+    # seluruh nama kandidat bukan bagian dari pertanyaan.
+    if re.search(r"\b(?:ayah|ayahanda|bapak)\b", pertanyaan_kecil):
+        for m in re.finditer(PENANDA_AYAH, passage):
+            if m.group(1).lower() not in pertanyaan_kecil:
+                return m.group(1)
+        return None
+
+    if re.search(r"\b(?:ibu|ibunda)\b", pertanyaan_kecil):
+        for m in re.finditer(PENANDA_IBU, passage):
+            if m.group(1).lower() not in pertanyaan_kecil:
+                return m.group(1)
+        return None
 
     # 1) Kata penanda eksplisit, mis. "menikah dengan Raden Adipati Joyodiningrat"
     for m in re.finditer(PENANDA_PERSON + r"\s+(" + POLA_NAMA + ")", passage):
