@@ -13,7 +13,7 @@ no,pertanyaan,tipe_pertanyaan,ground_truth,tipe_jawaban,id_tokoh
 12,Di kota mana Ki Hajar Dewantara dilahirkan?,WHERE,Yogyakarta,LOCATION,tokoh_04
 13,Siapa nama asli Ki Hajar Dewantara?,WHO,R.M. Suwardi Suryaningrat,PERSON,tokoh_04
 14,Apa nama perguruan yang didirikan Ki Hajar Dewantara?,WHAT,Taman Siswa,DESCRIPTION,tokoh_04
-15,Kapan Ki Hajar Dewantara mendirikan perguruan Taman Siswa?,WHEN,3 Juli 1929,DATE,tokoh_04
+15,Kapan Ki Hajar Dewantara mendirikan perguruan Taman Siswa?,WHEN,3 Juli 1922,DATE,tokoh_04
 16,Kapan Ki Hajar Dewantara wafat?,WHEN,26 April 1959,DATE,tokoh_04
 17,Kapan R.A. Kartini lahir?,WHEN,21 April 1879,DATE,tokoh_05
 18,Di kota mana R.A. Kartini dilahirkan?,WHERE,Jepara,LOCATION,tokoh_05
@@ -35,3 +35,13 @@ no,pertanyaan,tipe_pertanyaan,ground_truth,tipe_jawaban,id_tokoh
 34,Kapan Ahmad Yani gugur?,WHEN,1 Oktober 1965,DATE,tokoh_10
 35,Kapan Sultan Hasanuddin menandatangani Perjanjian Bungaya?,WHEN,18 November 1667,DATE,tokoh_11
 36,Apa julukan Sultan Hasanuddin?,WHAT,Ayam Jantan dari Timur,DESCRIPTION,tokoh_11
+37,Di kota mana Soekarno lahir?,WHERE,Surabaya,LOCATION,tokoh_01
+38,Kapan Mohammad Hatta wafat?,WHEN,14 Maret 1980,DATE,tokoh_02
+39,Di kota mana Cut Nyak Dhien wafat?,WHERE,Sumedang,LOCATION,tokoh_07
+40,Apa julukan Sutan Sjahrir?,WHAT,Bung Kecil,DESCRIPTION,tokoh_06
+41,Pada tahun berapa Cut Nyak Dhien menikah dengan Teuku Umar?,WHEN,1880,DATE,tokoh_07
+42,Berapa usia Kartini saat wafat?,HOW_MANY,25 tahun,NUMBER,tokoh_05
+43,Partai apa yang didirikan Sutan Sjahrir pada tahun 1948?,WHAT,Partai Sosialis Indonesia,DESCRIPTION,tokoh_06
+44,Di kota mana Ahmad Yani mengikuti pendidikan PETA?,WHERE,Bogor,LOCATION,tokoh_10
+45,Siapa ayah Sultan Hasanuddin?,WHO,Sultan Malikussaid,PERSON,tokoh_11
+46,Kapan Pattimura menyerang Benteng Duurstede?,WHEN,16 Mei 1817,DATE,tokoh_08
