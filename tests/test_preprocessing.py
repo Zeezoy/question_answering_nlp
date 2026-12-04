@@ -5,6 +5,7 @@ from src.preprocessing import (
     preprocess,
     remove_stopwords,
     tokenize,
+    stem,
 )
 
 
@@ -50,6 +51,27 @@ def test_preprocess_kosong_dan_tanda_baca_saja():
     assert preprocess("") == []
     assert preprocess("???") == []
 
+def test_preprocess_memakai_stemming():
+    hasil = preprocess("Ia memproklamasikan kemerdekaan")
+    assert "memproklamasikan" not in hasil
+    assert "proklamasi" in hasil
+    assert "merdeka" in hasil
 
-def test_preprocess_tanpa_stemming():
-    assert "memproklamasikan" in preprocess("Ia memproklamasikan kemerdekaan")
+def test_stem_sama_dengan_bentuk_tanpa_awalan():
+    assert stem("memproklamasikan") == stem("diproklamasikan")
+
+def test_bentuk_sama():
+    assert stem("dilahirkan") == stem("lahir")
+    assert stem("melahirkan") == stem("lahir")
+
+def test_nama_tokoh_tidak_berubah():
+    for n in ["soekarno", "hatta", "sudirman", "dewantara", "kartini", "sjahrir",
+              "dhien", "pattimura", "diponegoro", "yani", "hasanuddin"]:
+        assert stem(n) == n
+
+def test_angka_dan_kata_pendek():
+    assert stem("1901") == "1901"
+    assert len(stem("dibuat")) >= 4
+
+def test_preprocess_lama_tetap():
+    assert preprocess("Kapan Soekarno lahir?") == ["soekarno", "lahir"]
