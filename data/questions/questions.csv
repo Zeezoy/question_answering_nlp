@@ -35,3 +35,13 @@ no,pertanyaan,tipe_pertanyaan,ground_truth,tipe_jawaban,id_tokoh
 34,Kapan Ahmad Yani gugur?,WHEN,1 Oktober 1965,DATE,tokoh_10
 35,Kapan Sultan Hasanuddin menandatangani Perjanjian Bungaya?,WHEN,18 November 1667,DATE,tokoh_11
 36,Apa julukan Sultan Hasanuddin?,WHAT,Ayam Jantan dari Timur,DESCRIPTION,tokoh_11
+37,Kapan Ki Hajar Dewantara mendirikan perguruan Taman Siswa?,WHEN,3 Juli 1929,DATE,tokoh_04
+38,Di kota mana Kartini lahir?,WHERE,Jepara,LOCATION,tokoh_05
+39,Siapa nama asli Pattimura?,WHO,Thomas Matulessy,PERSON,tokoh_08
+40,Apa julukan Sutan Sjahrir?,WHAT,Bung Kecil,DESCRIPTION,tokoh_06
+41,Pada tahun berapa Cut Nyak Dhien menikah dengan Teuku Umar?,WHEN,1880,DATE,tokoh_07
+42,Berapa usia Kartini saat wafat?,HOW_MANY,25 tahun,NUMBER,tokoh_05
+43,Di kota mana Jenderal Sudirman wafat?,WHERE,Magelang,LOCATION,tokoh_03
+44,Di kota mana Ahmad Yani mengikuti pendidikan PETA?,WHERE,Bogor,LOCATION,tokoh_10
+45,Siapa ayah Sultan Hasanuddin?,WHO,Sultan Malikussaid,PERSON,tokoh_11
+46,Kapan Pattimura menyerang Benteng Duurstede?,WHEN,16 Mei 1817,DATE,tokoh_08
