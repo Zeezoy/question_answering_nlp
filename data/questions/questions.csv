@@ -45,3 +45,11 @@ no,pertanyaan,tipe_pertanyaan,ground_truth,tipe_jawaban,id_tokoh
 44,Di kota mana Ahmad Yani mengikuti pendidikan PETA?,WHERE,Bogor,LOCATION,tokoh_10
 45,Siapa ayah Sultan Hasanuddin?,WHO,Sultan Malikussaid,PERSON,tokoh_11
 46,Kapan Pattimura menyerang Benteng Duurstede?,WHEN,16 Mei 1817,DATE,tokoh_08
+47,Kapan Soekarno wafat?,WHEN,21 Juni 1970,DATE,tokoh_01
+48,Di kota mana Mohammad Hatta wafat?,WHERE,Jakarta,LOCATION,tokoh_02
+49,Berapa bulan Jenderal Sudirman memimpin perang gerilya?,HOW_MANY,tujuh,NUMBER,tokoh_03
+50,Apa nama aturan yang dikeluarkan Belanda untuk merintangi pendidikan Taman Siswa?,WHAT,Ordonansi Sekolah Liar,DESCRIPTION,tokoh_04
+51,Pada tanggal berapa Sutan Sjahrir mulai menjabat sebagai perdana menteri?,WHEN,14 November 1945,DATE,tokoh_06
+52,Siapa yang bekerja sama dengan Pattimura dalam perjuangan melawan Belanda?,WHO,Anthoni Rhebok dan Philips Latumahina,PERSON,tokoh_08
+53,Ke kota mana Pangeran Diponegoro pertama kali diasingkan?,WHERE,Manado,LOCATION,tokoh_09
+54,Apa jabatan Ahmad Yani pada tahun 1962?,WHAT,Kepala Staf Angkatan Darat,DESCRIPTION,tokoh_10
