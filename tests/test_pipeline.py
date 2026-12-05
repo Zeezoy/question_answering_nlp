@@ -40,3 +40,10 @@ def test_tantangan_pendamping_proklamasi(qa):
 def test_pertanyaan_tidak_dikenal_tidak_error(qa):
     hasil = qa.answer("zzzz qqqq?")
     assert KUNCI <= set(hasil)
+
+def test_di_luar_topik_tidak_dijawab(qa):
+    for q in ["xyz abc qwerty", "Apa warna langit?"]:
+        assert qa.answer(q)["jawaban"] is None
+
+def test_pertanyaan_normal_tetap_dijawab(qa):
+    assert qa.answer("Kapan Soekarno lahir?")["jawaban"] == "6 Juni 1901"
