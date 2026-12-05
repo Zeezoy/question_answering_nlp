@@ -8,7 +8,7 @@ class QAPipeline:
         dokumen = load_corpus(corpus_dir)
         self.retriever = Retriever(dokumen)
 
-    def answer(self, pertanyaan: str, top_k: int = 3) -> dict:
+    def answer(self, pertanyaan: str, top_k: int = 10) -> dict:
         tipe_pertanyaan = classify_question(pertanyaan)
         tipe_jawaban = get_answer_type(tipe_pertanyaan)
 
